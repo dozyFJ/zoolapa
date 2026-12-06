@@ -33,7 +33,7 @@
 <aside id="catalog-drawer" aria-hidden="true">
   <div class="cd-head"><span class="cd-head-title"><i class="fa-solid fa-table-cells-large"></i> Каталог</span><button type="button" id="cd-close" class="cd-close" aria-label="Закрыть"><i class="fa-solid fa-xmark"></i></button></div>
   <div class="cd-grid">
-    {% set cd_icons = ['fa-paw', 'fa-heart', 'fa-leaf', 'fa-droplet', 'fa-house', 'fa-kit-medical', 'fa-tag', 'fa-star'] %}
+    {% set cd_icons = ['fa-car', 'fa-building', 'fa-screwdriver-wrench', 'fa-briefcase', 'fa-laptop', 'fa-shirt', 'fa-tag', 'fa-star'] %}
     {% for category in categories %}
     <div class="cd-tile cd-tint{{ loop.index0 % 5 }}">
       <a class="cd-title" href="{{ category.href }}"><i class="fa-solid {{ cd_icons[loop.index0 % cd_icons|length] }}"></i> {{ category.name }}</a>

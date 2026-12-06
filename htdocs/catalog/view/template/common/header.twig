@@ -39,21 +39,21 @@
 <div id="alert" class="toast-container position-fixed top-0 end-0 p-3"></div>
 <div class="mob-appbar mob-only">
   <button type="button" class="mob-ic js-open-catalog" aria-label="Каталог"><i class="fa-solid fa-bars"></i></button>
-  <a class="mob-brand" href="{{ home }}"><i class="fa-solid fa-paw"></i> {{ name }}</a>
+  <a class="mob-brand" href="{{ home }}"><i class="fa-solid fa-rectangle-list"></i> Limo Board</a>
   <a class="mob-ic mob-cart" href="{{ shopping_cart }}" aria-label="Корзина"><i class="fa-solid fa-cart-shopping"></i><b class="mob-cart-badge"></b></a>
 </div>
 <nav id="top">
   <div class="container top-flex">
     <div class="top-left">
       <a class="top-chip" href="tel:{{ telephone }}"><i class="fa-solid fa-phone"></i> {{ telephone }}</a>
-      <a class="top-chip d-none d-lg-inline-flex" href="{{ home }}"><i class="fa-solid fa-globe"></i> www.zoolapa.com.ua</a>
+      <a class="top-chip d-none d-lg-inline-flex" href="{{ home }}"><i class="fa-solid fa-globe"></i> lbboard.com</a>
       {{ currency }}
       {{ language }}
     </div>
     <div class="top-ticker d-none d-lg-block" aria-hidden="true">
       <div class="top-ticker-track">
-        <span>Бесплатная доставка от 1500 р.</span><span>Скидки до 30% на корма</span><span>Новая зимняя коллекция лежанок</span><span>Принимаем заказы онлайн 24/7</span>
-        <span>Бесплатная доставка от 1500 р.</span><span>Скидки до 30% на корма</span><span>Новая зимняя коллекция лежанок</span><span>Принимаем заказы онлайн 24/7</span>
+        <span>Бесплатные объявления</span><span>Новые предложения каждый день</span><span>Подать объявление за минуту</span><span>lbboard.com</span>
+        <span>Бесплатные объявления</span><span>Новые предложения каждый день</span><span>Подать объявление за минуту</span><span>lbboard.com</span>
       </div>
     </div>
     <div id="top-links" class="nav ms-auto">
@@ -86,13 +86,7 @@
   <div class="container">
     <div class="row align-items-center">
       <div class="col-md-3 d-none d-md-block">
-        <div id="logo">
-          {% if logo %}
-            <a href="{{ home }}"><img src="{{ logo }}" title="{{ name }}" alt="{{ name }}" class="img-fluid"/></a>
-          {% else %}
-            <h1><a href="{{ home }}">{{ name }}</a></h1>
-          {% endif %}
-        </div>
+        <div id="logo"><a href="{{ home }}"><img src="image/catalog/limo/logo.png" title="Limo Board" alt="Limo Board" class="img-fluid"/></a></div>
       </div>
       <div class="col-md-2 d-none d-md-block"><button type="button" id="btn-catalog" class="btn btn-primary btn-lg" aria-controls="catalog-drawer" aria-expanded="false"><i class="fa-solid fa-table-cells-large"></i> Каталог</button></div>
       <div class="col-md-4">{{ search }}</div>
