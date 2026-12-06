@@ -136,6 +136,22 @@ class GitSync(private val st: Stack, repo: String, private val token: String) {
             if (p.waitFor() != 0) throw IOException("Файлы обновлены, но база не загрузилась: " + Stack.tail(File(st.logs, "git-import.log"), 500))
             msg += " База обновлена."
         }
+        // Optional one-time SQL script from the repo (db/seed.sql): applied once per content change.
+        val seed = File(st.base, "db/seed.sql")
+        if (seed.exists()) {
+            val mark = File(st.base, ".seed-applied")
+            val h = seed.readBytes().contentHashCode().toString()
+            if (!mark.exists() || mark.readText() != h) {
+                progress("Применяю seed.sql…")
+                val sp = st.env(ProcessBuilder(File(st.bin, "mariadb").path, "-h", "127.0.0.1", "-P", Stack.MYSQL_PORT.toString(),
+                    "-u", "root", Stack.DB_NAME))
+                    .redirectInput(seed)
+                    .redirectErrorStream(true).redirectOutput(File(st.logs, "git-seed.log")).start()
+                if (sp.waitFor() != 0) throw IOException("seed.sql не применился: " + Stack.tail(File(st.logs, "git-seed.log"), 500))
+                mark.writeText(h)
+                msg += " Контент из seed.sql применён."
+            }
+        }
         st.clearCache()
         git("push", "-q", "origin", "HEAD:main", check = false) // share the merge result
         saveLog()
