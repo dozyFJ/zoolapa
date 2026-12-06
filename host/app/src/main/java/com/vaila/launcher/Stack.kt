@@ -178,6 +178,7 @@ class Stack(val ctx: Context) {
     }
 
     fun startPhp(lan: Boolean): Process {
+        ErrFix.apply(htdocs)
         val log = File(logs, "php_server.log")
         trimLog(log)
         val host = if (lan) "0.0.0.0" else "127.0.0.1"
