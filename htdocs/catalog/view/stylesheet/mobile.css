@@ -1,0 +1,163 @@
+/* =========================================================
+   MOBILE (до 767px) — подключается отдельно от stylesheet.css
+   Тот же Material-стиль; ПК-элементы скрыты, мобильный UI включён.
+   ========================================================= */
+
+/* ПК-элементы скрыты */
+#top, #menu, #btn-catalog, .top-ticker { display: none !important; }
+
+/* мобильный UI включён */
+.mob-only.mob-appbar { display: flex !important; }
+.mob-only.mob-bottomnav { display: flex !important; }
+
+body { padding-bottom: 84px; }
+.container { padding-left: 14px; padding-right: 14px; }
+
+/* ---------- верхняя app bar ---------- */
+.mob-appbar {
+	position: sticky; top: 0; z-index: 1000;
+	height: 56px; padding: 0 4px;
+	align-items: center; justify-content: space-between;
+	color: #fff;
+	background: var(--md-primary);
+	box-shadow: var(--md-shadow-2);
+}
+.mob-ic {
+	position: relative;
+	width: 48px; height: 48px;
+	display: inline-flex; align-items: center; justify-content: center;
+	border: 0; border-radius: 50%;
+	font-size: 20px; color: #fff !important; background: transparent;
+	transition: background-color .15s var(--md-ease);
+}
+.mob-ic:active, .mob-ic:hover { background: rgba(255, 255, 255, .18); text-decoration: none; }
+.mob-ic .fa { font-size: 20px; }
+.mob-brand {
+	font-family: 'Roboto Flex', 'Roboto', sans-serif;
+	font-size: 21px; font-weight: 700; letter-spacing: -.01em;
+	color: #fff !important;
+}
+.mob-brand:hover { text-decoration: none; }
+.mob-brand .fa { font-size: 20px; margin-right: 4px; }
+.mob-cart-badge {
+	position: absolute; top: 6px; right: 4px;
+	min-width: 18px; height: 18px; padding: 0 5px;
+	font-size: 11px; font-weight: 700; line-height: 18px; text-align: center;
+	color: var(--md-primary-dark); background: #fff;
+	border-radius: 9px;
+}
+.mob-cart-badge:empty { display: none; }
+
+/* ---------- поиск ---------- */
+header { padding: 14px 0 4px; background: transparent; }
+header .col-md-4 { width: 100%; }
+#search { margin: 0 0 6px; }
+#search .form-control, #search .btn { height: 46px; }
+
+/* ---------- нижняя навигация ---------- */
+.mob-bottomnav {
+	position: fixed; left: 0; right: 0; bottom: 0; z-index: 1000;
+	height: 68px; padding: 8px 4px calc(8px + env(safe-area-inset-bottom));
+	align-items: stretch; justify-content: space-around;
+	background: var(--md-surface);
+	box-shadow: 0 -2px 14px rgba(60, 20, 20, .14);
+}
+.mob-bottomnav a {
+	flex: 1 1 0; min-width: 0;
+	display: flex; flex-direction: column; align-items: center; gap: 3px;
+	font-size: 11px; font-weight: 500; line-height: 14px;
+	color: var(--md-on-surface-variant);
+}
+.mob-bottomnav a:hover { text-decoration: none; }
+.mob-pill {
+	position: relative;
+	width: 56px; height: 28px;
+	display: inline-flex; align-items: center; justify-content: center;
+	border-radius: 14px;
+	transition: background-color .2s var(--md-ease), color .2s var(--md-ease);
+}
+.mob-pill .fa { font-size: 18px; }
+.mob-bottomnav a.active { color: var(--md-primary-dark); }
+.mob-bottomnav a.active .mob-pill { background: var(--md-primary-container); color: var(--md-primary-dark); }
+.mob-pill .mob-cart-badge { top: -4px; right: 8px; color: #fff; background: var(--md-primary); }
+
+/* ---------- панель каталога ---------- */
+#catalog-drawer { width: 88vw; }
+.cd-grid { padding-bottom: 32px; }
+
+/* ---------- контент ---------- */
+h1 { font-size: 24px; margin-bottom: 14px; }
+.breadcrumb { margin-bottom: 12px; font-size: 12px; overflow-x: auto; white-space: nowrap; }
+.bento { margin-bottom: 24px; }
+
+#product-list > *, .row-cols-1 > * { flex: 0 0 50%; max-width: 50%; }
+.product-thumb { margin-bottom: 12px; border-radius: 14px; }
+.product-thumb .image { padding: 8px 8px 0; }
+.product-thumb h4 { font-size: 14px; margin-top: 8px; }
+.product-thumb .content { padding: 0 10px 10px; }
+.product-thumb .description p { display: none; }
+.product-thumb .price-new { font-size: 16px; }
+.product-thumb .button-group button { height: 38px; }
+
+/* уведомления выше нижней навигации */
+#alert { bottom: 84px; }
+
+footer { margin-top: 32px; padding-top: 28px; }
+
+/* hero на мобилке */
+.bento { grid-template-rows: 280px repeat(3, 150px); }
+.bento-hero { padding: 22px; }
+.bento-hero .bento-title { font-size: 26px; }
+.bento-hero .bento-sub { font-size: 14px; margin-bottom: 16px; }
+
+/* ---------- поиск: открывается из док-бара ---------- */
+header { display: none; }
+body.search-open header {
+	display: block;
+	position: sticky; top: 56px; z-index: 999;
+	padding: 10px 0 8px;
+	background: var(--md-background);
+	box-shadow: 0 2px 8px rgba(60, 20, 20, .08);
+	animation: mob-search-in .25s var(--md-ease) both;
+}
+@keyframes mob-search-in { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+
+/* ---------- док-бар в акцентном красном ---------- */
+.mob-bottomnav {
+	background: var(--md-primary);
+	box-shadow: 0 -4px 18px rgba(120, 0, 10, .35);
+}
+.mob-bottomnav a { color: rgba(255, 255, 255, .78); }
+.mob-bottomnav a:hover, .mob-bottomnav a:focus { color: #fff; }
+.mob-bottomnav a.active { color: #fff; }
+.mob-bottomnav a.active .mob-pill { background: rgba(255, 255, 255, .24); color: #fff; }
+
+/* ---------- мобильный баннер-слайдер (вместо бенто) ---------- */
+.bento { display: none !important; }
+.mob-only.mob-slider { display: block !important; }
+.mob-slider { position: relative; margin: 14px 0 22px; }
+.ms-track {
+	display: flex; overflow-x: auto;
+	scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
+	scrollbar-width: none;
+	border-radius: 22px;
+	box-shadow: var(--md-shadow-2);
+}
+.ms-track::-webkit-scrollbar { display: none; }
+.ms-slide { flex: 0 0 100%; scroll-snap-align: center; display: block; }
+.ms-slide img { display: block; width: 100%; height: auto; }
+.ms-arrow {
+	position: absolute; top: 50%; margin-top: -19px;
+	width: 32px; height: 32px; margin-top: -16px;
+	display: flex; align-items: center; justify-content: center;
+	border: 0; border-radius: 50%;
+	font-size: 12px; color: var(--md-primary-dark);
+	background: rgba(255, 255, 255, .92);
+	box-shadow: var(--md-shadow-1);
+}
+.ms-arrow:active { transform: scale(.92); }
+.ms-prev { left: 6px; }
+.ms-next { right: 6px; }
+.ms-dots { position: absolute; left: 0; right: 0; bottom: 10px; display: flex; justify-content: center; gap: 6px; pointer-events: none; }
+.ms-dots i { width: 7px; height: 7px; border-radius: 50%; background: rgba(255, 255, 255, .55); transition: all .25s var(--md-ease); }
+.ms-dots i.on { width: 20px; border-radius: 4px; background: #fff; }

@@ -1,0 +1,69 @@
+{{ header }}
+<div id="common-home" class="container">
+  <div class="row">{{ column_left }}
+    <div id="content" class="col"><div class="bento">
+  <a class="bento-tile bento-hero" href="index.php?route=product/category&amp;path=20">
+    <i class="fa-solid fa-paw bento-ico"></i>
+    <span class="bento-chip">Новая коллекция зимы</span>
+    <span class="bento-title">Всё для вашего питомца</span>
+    <span class="bento-sub">Корма, игрушки и аксессуары с доставкой по городу</span>
+    <span class="bento-btn">В каталог <i class="fa-solid fa-arrow-right"></i></span>
+  </a>
+  <a class="bento-tile bento-dogs" href="index.php?route=product/category&amp;path=20">
+    <i class="fa-solid fa-paw bento-ico"></i>
+    <span class="bento-title">Собаки</span>
+    <span class="bento-sub">Корма, лакомства, игрушки</span>
+  </a>
+  <a class="bento-tile bento-cats" href="index.php?route=product/category&amp;path=18">
+    <i class="fa-solid fa-heart bento-ico"></i>
+    <span class="bento-title">Кошки</span>
+    <span class="bento-sub">Корма и наполнители</span>
+  </a>
+  <a class="bento-tile bento-aqua" href="index.php?route=product/category&amp;path=25">
+    <i class="fa-solid fa-droplet bento-ico"></i>
+    <span class="bento-title">Аквариум</span>
+    <span class="bento-sub">Всё для рыб</span>
+  </a>
+  <a class="bento-tile bento-birds" href="index.php?route=product/category&amp;path=57">
+    <i class="fa-solid fa-leaf bento-ico"></i>
+    <span class="bento-title">Птицы</span>
+    <span class="bento-sub">Клетки и корма</span>
+  </a>
+  <a class="bento-tile bento-sale" href="index.php?route=product/special">
+    <i class="fa-solid fa-percent bento-ico"></i>
+    <span class="bento-title">Акции</span>
+    <span class="bento-sub">Скидки до 30%</span>
+  </a>
+</div>
+
+<div class="mob-slider mob-only" id="mob-slider">
+  <div class="ms-track">
+    <a class="ms-slide" href="index.php?route=product/category&amp;path=20"><img src="image/catalog/petshop/m1.png" alt="Всё для вашего питомца"></a>
+    <a class="ms-slide" href="index.php?route=product/special"><img src="image/catalog/petshop/m2.png" alt="Скидки до 30% на корма"></a>
+    <a class="ms-slide" href="index.php?route=product/category&amp;path=33"><img src="image/catalog/petshop/m3.png" alt="Лежанки и домики"></a>
+  </div>
+  <button type="button" class="ms-arrow ms-prev" aria-label="Назад"><i class="fa-solid fa-chevron-left"></i></button>
+  <button type="button" class="ms-arrow ms-next" aria-label="Вперёд"><i class="fa-solid fa-chevron-right"></i></button>
+  <div class="ms-dots"></div>
+</div>
+<script type="text/javascript"><!--
+$(function () {
+  var $s = $('#mob-slider'), t = $s.find('.ms-track')[0], n = $s.find('.ms-slide').length, timer;
+  if (!t) return;
+  var $dots = $s.find('.ms-dots');
+  for (var i = 0; i < n; i++) $dots.append('<i></i>');
+  function idx() { return Math.round(t.scrollLeft / t.clientWidth); }
+  function go(i) { i = (i + n) % n; t.scrollTo({left: i * t.clientWidth, behavior: 'smooth'}); }
+  function dots() { $dots.children().removeClass('on').eq(idx()).addClass('on'); }
+  function play() { clearInterval(timer); timer = setInterval(function () { go(idx() + 1); }, 4500); }
+  $s.find('.ms-prev').on('click', function () { go(idx() - 1); play(); });
+  $s.find('.ms-next').on('click', function () { go(idx() + 1); play(); });
+  $(t).on('scroll', dots);
+  $s.on('touchstart mousedown', function () { clearInterval(timer); }).on('touchend mouseup', play);
+  dots(); play();
+});
+//--></script>
+{{ content_top }}{{ content_bottom }}</div>
+    {{ column_right }}</div>
+</div>
+{{ footer }}

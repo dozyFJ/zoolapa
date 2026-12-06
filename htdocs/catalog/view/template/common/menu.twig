@@ -1,0 +1,59 @@
+{% if categories %}
+  <div class="container">
+    <nav id="menu" class="navbar navbar-expand-lg navbar-light bg-primary">
+      <div id="category" class="d-block d-sm-block d-lg-none">{{ text_category }}</div>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#narbar-menu"><i class="fa-solid fa-bars"></i></button>
+      <div class="collapse navbar-collapse" id="narbar-menu">
+        <ul class="nav navbar-nav">
+          {% for category in categories %}
+            {% if category.children %}
+              <li class="nav-item dropdown"><a href="{{ category.href }}" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">{{ category.name }}</a>
+                <div class="dropdown-menu">
+                  <div class="dropdown-inner">
+                    {% for children in category.children|batch(category.children|length / category.column|round(1, 'ceil')) %}
+                      <ul class="list-unstyled">
+                        {% for child in children %}
+                          <li><a href="{{ child.href }}" class="nav-link">{{ child.name }}</a></li>
+                        {% endfor %}
+                      </ul>
+                    {% endfor %}
+                  </div>
+                  <a href="{{ category.href }}" class="see-all">{{ text_all }} {{ category.name }}</a>
+                </div>
+              </li>
+            {% else %}
+              <li class="nav-item"><a href="{{ category.href }}" class="nav-link">{{ category.name }}</a></li>
+            {% endif %}
+          {% endfor %}
+        </ul>
+      </div>
+    </nav>
+  </div>
+<div id="catalog-scrim"></div>
+<aside id="catalog-drawer" aria-hidden="true">
+  <div class="cd-head"><span class="cd-head-title"><i class="fa-solid fa-table-cells-large"></i> Каталог</span><button type="button" id="cd-close" class="cd-close" aria-label="Закрыть"><i class="fa-solid fa-xmark"></i></button></div>
+  <div class="cd-grid">
+    {% set cd_icons = ['fa-paw', 'fa-heart', 'fa-leaf', 'fa-droplet', 'fa-house', 'fa-kit-medical', 'fa-tag', 'fa-star'] %}
+    {% for category in categories %}
+    <div class="cd-tile cd-tint{{ loop.index0 % 5 }}">
+      <a class="cd-title" href="{{ category.href }}"><i class="fa-solid {{ cd_icons[loop.index0 % cd_icons|length] }}"></i> {{ category.name }}</a>
+      {% if category.children %}<div class="cd-chips">{% for child in category.children %}<a href="{{ child.href }}">{{ child.name }}</a>{% endfor %}</div>{% endif %}
+    </div>
+    {% endfor %}
+  </div>
+</aside>
+<script type="text/javascript"><!--
+$(function () {
+  var $d = $('#catalog-drawer'), $b = $('#btn-catalog'), entered = false;
+  function open()  { $d.addClass('open').attr('aria-hidden', 'false'); $('#catalog-scrim').addClass('open'); $b.addClass('active').attr('aria-expanded', 'true'); entered = false; }
+  function close() { $d.removeClass('open').attr('aria-hidden', 'true'); $('#catalog-scrim').removeClass('open'); $b.removeClass('active').attr('aria-expanded', 'false'); }
+  $b.on('mouseenter', function () { if (!$d.hasClass('open')) open(); });
+  $b.on('click', function (e) { e.preventDefault(); $d.hasClass('open') ? close() : open(); });
+  $('.js-open-catalog').on('click', function (e) { e.preventDefault(); $d.hasClass('open') ? close() : open(); });
+  $('#catalog-scrim, #cd-close').on('click', close);
+  $d.on('mouseenter', function () { entered = true; }).on('mouseleave', function () { if (entered) close(); });
+  $(document).on('keydown', function (e) { if (e.key === 'Escape') close(); });
+});
+//--></script>
+
+{% endif %}
