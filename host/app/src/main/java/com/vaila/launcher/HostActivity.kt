@@ -137,6 +137,7 @@ class HostActivity : Activity() {
         box.addView(tokenBox)
         runBtn = button("⬇ Скачать и запустить", true) { runFromGit() }
         box.addView(runBtn)
+        box.addView(button("🎨 Применить тему Limo Board (без токена)", false) { applyTheme() })
         logView = label("", 12f, false, Color.parseColor("#534341"))
         logView.setPadding(0, dp(8), 0, 0)
         logView.setTextIsSelectable(true)
@@ -342,6 +343,61 @@ class HostActivity : Activity() {
                 if (!waitFor(90) { ServerService.phpRunning() }) throw IOException("PHP не запустился")
                 dir.deleteRecursively()
                 say("Готово: сайт запущен. Открываю «Показ».")
+                runOnUiThread { showPage(true) }
+            } catch (e: Exception) {
+                say("Ошибка: " + (e.message ?: e.toString()))
+            } finally {
+                runOnUiThread { runBtn.isEnabled = true }
+            }
+        }.start()
+    }
+
+    /** One tap: overlay the public Limo Board theme (branch "theme") onto the installed site and apply db/seed.sql. */
+    private fun applyTheme() {
+        runBtn.isEnabled = false
+        Thread {
+            try {
+                val st = Stack(this)
+                val gitBin = File(st.bin, "git")
+                if (!gitBin.exists()) throw IOException("В этой сборке нет git")
+                if (!File(st.htdocs, "index.php").exists()) throw IOException("Сначала установи OpenCart")
+                say("Скачиваю тему…")
+                val dir = File(st.tmp, "theme")
+                dir.deleteRecursively()
+                st.tmp.mkdirs()
+                val cmd = listOf(gitBin.path, "clone", "--depth", "1", "--branch", "theme", "https://github.com/dozyFJ/zoolapa.git", dir.path)
+                val pb = ProcessBuilder(cmd).directory(st.base).redirectErrorStream(true)
+                pb.environment().clear()
+                for (kv in st.shellEnv()) {
+                    val i = kv.indexOf('=')
+                    pb.environment()[kv.substring(0, i)] = kv.substring(i + 1)
+                }
+                val p = pb.start()
+                val out = p.inputStream.bufferedReader().readText()
+                if (p.waitFor() != 0) throw IOException("git clone: " + out.takeLast(500))
+                val src = File(dir, "htdocs")
+                if (!src.isDirectory) throw IOException("В ветке theme нет папки htdocs")
+                say("Накладываю тему…")
+                src.copyRecursively(st.htdocs, true)
+                st.clearCache()
+                val sql = File(dir, "db/seed.sql")
+                if (sql.exists()) {
+                    if (!ServerService.dbRunning()) {
+                        say("Запускаю сервер…")
+                        ServerService.start(this, false)
+                        if (!waitFor(90) { ServerService.dbRunning() }) throw IOException("MariaDB не запустилась")
+                        Thread.sleep(2000)
+                    }
+                    say("Применяю рубрики и объявления…")
+                    val log = File(st.logs, "host-seed.log")
+                    val ip = st.env(ProcessBuilder(File(st.bin, "mariadb").path, "-h", "127.0.0.1", "-P", Stack.MYSQL_PORT.toString(), "-u", "root", Stack.DB_NAME))
+                        .redirectInput(sql).redirectErrorStream(true).redirectOutput(log).start()
+                    if (ip.waitFor() != 0) throw IOException("seed.sql не применился. Лог: ${log.path}")
+                }
+                if (!ServerService.phpRunning()) ServerService.start(this, false)
+                if (!waitFor(90) { ServerService.phpRunning() }) throw IOException("PHP не запустился")
+                dir.deleteRecursively()
+                say("Тема применена. Открываю «Показ».")
                 runOnUiThread { showPage(true) }
             } catch (e: Exception) {
                 say("Ошибка: " + (e.message ?: e.toString()))
