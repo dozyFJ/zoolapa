@@ -1,0 +1,53 @@
+name: Build ZooLapa Host APK
+
+on:
+  push:
+    paths:
+      - "host/**"
+      - ".github/workflows/build-host.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: host
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Download PHP, MariaDB, OpenCart
+        run: bash scripts/fetch_runtime.sh
+
+      - name: Build APK
+        run: ./gradlew --no-daemon assembleRelease
+
+      - name: Rename
+        run: cp app/build/outputs/apk/release/app-release.apk ../ZooLapaHost.apk && ls -lh ../ZooLapaHost.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ZooLapaHost-apk
+          path: ZooLapaHost.apk
+
+      - name: Publish "host-latest" release
+        working-directory: .
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete host-latest -y --cleanup-tag || true
+          gh release create host-latest ZooLapaHost.apk \
+            --prerelease \
+            --target "$GITHUB_SHA" \
+            --title "ЗооЛапа Хост (сборка #${{ github.run_number }})" \
+            --notes "Автосборка @ ${GITHUB_SHA::7}. Скачай ZooLapaHost.apk ниже."
